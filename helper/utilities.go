@@ -34,7 +34,7 @@ func NewResponse() Response {
 func (r Response) Response(data interface{}) Response {
 	r.Data = data
 	r.Message = "Success"
-	r.Duration = time.Now().Sub(r.StartTime).String()
+	r.Duration = time.Since(r.StartTime).String()
 	r.EndTime = time.Now()
 	return r
 }
@@ -43,7 +43,7 @@ func (r Response) ErrorResponse(err error) Response {
 	r.Data = struct{}{}
 	r.EndTime = time.Now()
 	r.Message = err.Error()
-	r.Duration = time.Now().Sub(r.StartTime).String()
+	r.Duration = time.Since(r.StartTime).String()
 	return r
 }
 
